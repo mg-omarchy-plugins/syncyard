@@ -1,0 +1,4 @@
+*.bak*
+docs/superpowers/
+.superpowers/
+__pycache__/
