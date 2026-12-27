@@ -1,0 +1,42 @@
+#!/bin/bash
+# Opens Syncyard as an app, or focuses it when it is open. Starts its service first if it isn't answering.
+set -uo pipefail
+
+here=$(dirname "$(readlink -f "$0")")
+
+tell() {
+  text() { jq -r --arg key "$1" '.[$key]' "$here/i18n/en.json"; }
+  omarchy-notification-send -u critical "$(text "$1")" "$(text "$1.body")"
+  exit 1
+}
+
+# The widget's setting, so there is one place to change it.
+address=$(jq -r '[.. | objects | select(.id? == "mg.syncyard") | .address | strings][0] // empty' \
+  "${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/shell.json" 2>/dev/null)
+if [[ ! $address =~ ^http://(127\.0\.0\.1|localhost):([1-9][0-9]{0,4})/?$ ]] || ((BASH_REMATCH[2] > 65535)); then
+  address=http://127.0.0.1:9930
+fi
+address=${address%/}
+
+answers() { curl -sf -m 2 --noproxy '*' -o /dev/null "$address/api/state?gpu=no"; }
+
+if ! answers; then
+  systemctl --user cat syncyard.service &>/dev/null || tell note.missing
+  systemctl --user start syncyard.service
+  for ((i = 0; i < 100; i++)); do
+    answers && break
+    sleep 0.1
+  done
+  ((i < 100)) || tell note.silent
+fi
+
+# Only the app's own window: a browser tab, an editor or a terminal can have the same title.
+class=$(omarchy-webapp-window-class "$address/")
+window=$(hyprctl clients -j | jq -r --arg class "${class#chrome}" \
+  '[.[] | select(.title == "Syncyard" and (.class | endswith($class))) | .address][0] // empty')
+if [[ $window =~ ^0x[0-9a-f]+$ ]]; then
+  hyprctl dispatch "hl.dsp.focus({ window = \"address:$window\" })" &>/dev/null || hyprctl dispatch focuswindow "address:$window"
+  exit
+fi
+
+exec omarchy-launch-webapp "$address/"

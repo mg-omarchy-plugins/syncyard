@@ -1,0 +1,34 @@
+#!/bin/bash
+# Puts Syncyard in the app launcher, and offers to install Syncyard itself if it isn't there. Or takes the entry away again.
+set -euo pipefail
+
+here=$(dirname "$(readlink -f "$0")")
+source=git+https://github.com/mamounalghaslan/syncyard
+
+case ${1:-} in
+install)
+  PATH=$PATH:$HOME/.local/bin # where uv puts it
+  if ! command -v syncyard >/dev/null; then
+    if ! gum confirm "Syncyard isn't installed. Install it from GitHub, with uv?"; then
+      echo "Nothing was changed. The icon also works without Syncyard, but there is nothing to open." >&2
+      exit 1
+    fi
+    command -v uv >/dev/null || { echo "Needs uv: omarchy pkg add uv" >&2; exit 1; }
+    uv tool install "$source"
+  fi
+  systemctl --user cat syncyard.service &>/dev/null || syncyard install
+  # open finds the address by itself; this one only tells the launcher which window is the app's.
+  omarchy-webapp-install Syncyard http://127.0.0.1:9930/ "$here/icon.png" "\"$here/open\""
+  echo "Syncyard is in the app launcher."
+  ;;
+
+remove)
+  OMARCHY_REMOVE_NOTIFY=false omarchy-webapp-remove Syncyard
+  echo "Syncyard is no longer in the app launcher. Syncyard itself is still installed: syncyard uninstall, then uv tool uninstall syncyard."
+  ;;
+
+*)
+  echo "Usage: setup install|remove" >&2
+  exit 2
+  ;;
+esac
