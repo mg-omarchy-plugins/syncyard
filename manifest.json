@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "mg.syncyard",
+  "name": "Syncyard",
+  "version": "0.1.0",
+  "author": "mg",
+  "license": "MIT",
+  "description": "The local model that is running, with Syncyard one click away",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Syncyard",
+    "description": "The local model that is running, with Syncyard one click away",
+    "category": "AI",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "schema": [
+      {
+        "key": "address",
+        "type": "string",
+        "label": "Syncyard's address on this PC",
+        "defaultValue": "http://127.0.0.1:9930"
+      },
+      {
+        "key": "programs",
+        "type": "string",
+        "label": "Model servers to look for without Syncyard",
+        "defaultValue": "llama-server, llama, basalt-inference, basalt, serve.server"
+      }
+    ]
+  }
+}
