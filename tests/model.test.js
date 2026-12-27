@@ -95,6 +95,8 @@ test("only what Syncyard started can be unloaded", () => {
 test("how long", () => {
   assert.deepEqual(Model.elapsed(5.9), { key: "seconds", values: [5] })
   assert.deepEqual(Model.elapsed(90), { key: "minutes", values: [1] })
+  assert.deepEqual(Model.elapsed(90, true), { key: "exact", values: [1, 30] })
+  assert.deepEqual(Model.elapsed(59, true), { key: "seconds", values: [59] })
   assert.deepEqual(Model.elapsed(7500), { key: "hours", values: [2, 5] })
   assert.deepEqual(Model.elapsed(200000), { key: "days", values: [2, 7] })
   assert.deepEqual(Model.elapsed(-3), { key: "seconds", values: [0] })

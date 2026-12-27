@@ -17,9 +17,12 @@ class Plugin(unittest.TestCase):
         self.assertEqual({k for k in TEXT if k not in used and not k.startswith(begun) and not k.endswith(".body")}, set())
 
     def test_every_state_and_button_has_its_words(self):
-        for key in ("state.loading", "state.running", "state.failed", "state.outside", "tip.off", "tip.loading", "tip.running", "tip.failed", "tip.outside",
+        for key in ("state.loading", "state.running", "state.failed", "state.outside", "tip.loading", "tip.running", "tip.failed", "tip.outside",
                     "button.unload", "button.dismiss", "button.open", "elapsed.seconds", "elapsed.minutes", "elapsed.hours", "elapsed.days"):
             self.assertIn(key, TEXT)
+            if key.startswith("tip."):  # filling in a name that isn't asked for writes a warning to the shell's log
+                self.assertIn("%1", TEXT[key])
+        self.assertRegex(QML, r'tooltipText: root\.idle \? strings\.t\("none"\)')
 
     def test_text_is_never_read_as_markup(self):
         blocks = re.findall(r"\bText \{\n((?:(?!\n\s*\}).)*)", QML, re.S)

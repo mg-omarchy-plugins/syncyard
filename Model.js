@@ -104,9 +104,11 @@ function buttons(view) {
   return view.page ? found.concat("open") : found
 }
 
-function elapsed(seconds) {
+// Exact is for a load, where the seconds count.
+function elapsed(seconds, exact) {
   var s = Math.max(0, Math.floor(seconds))
   if (s < 60) return { key: "seconds", values: [s] }
+  if (s < 3600 && exact) return { key: "exact", values: [Math.floor(s / 60), s % 60] }
   if (s < 3600) return { key: "minutes", values: [Math.floor(s / 60)] }
   if (s < 86400) return { key: "hours", values: [Math.floor(s / 3600), Math.floor(s % 3600 / 60)] }
   return { key: "days", values: [Math.floor(s / 86400), Math.floor(s % 86400 / 3600)] }

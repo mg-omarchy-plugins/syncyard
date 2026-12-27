@@ -116,7 +116,7 @@ Panel {
   }
 
   function elapsed() {
-    var time = Model.elapsed(now - view.since)
+    var time = Model.elapsed(now - view.since, view.state === "loading")
     return time.values.reduce(function(text, value) { return text.arg(Commons.I18n.formatNumber(value)) }, strings.t("elapsed." + time.key))
   }
 
@@ -161,7 +161,7 @@ Panel {
     // Syncyard's two arrows, in a circle that is filled while a model is there.
     text: root.idle ? "\u{F0FE2}" : "\u{F0FE1}"
     active: root.view.state === "failed"
-    tooltipText: strings.t("tip." + root.view.state).arg(root.name)
+    tooltipText: root.idle ? strings.t("none") : strings.t("tip." + root.view.state).arg(root.name)
     onPressed: root.toggle()
 
     opacity: root.view.state === "loading" ? pulse.value : 1
