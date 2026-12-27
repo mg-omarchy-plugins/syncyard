@@ -33,6 +33,7 @@ Panel {
   // The address changed while look.py was running, so what it finds is too late.
   property bool moved: false
   property bool stopping: false
+  property var stop: null
   property string trouble: ""
   property int cursor: -1
   property real now: Date.now() / 1000
@@ -82,10 +83,21 @@ Panel {
     })
   }
 
-  function show(found) {
-    view = found
+  function finish() {
+    var said = finder.ended ? found.text : ""
+    finder.ended = false
+    if (moved) {
+      moved = false
+      look()
+    } else {
+      show(Model.readLook(said))
+    }
+  }
+
+  function show(latest) {
+    view = latest
     now = Date.now() / 1000
-    again(Model.pause(found, opened))
+    again(Model.pause(latest, opened))
   }
 
   function again(ms) {
@@ -99,7 +111,7 @@ Panel {
     if (stopping) return
     stopping = true
     trouble = ""
-    ask("POST", "/api/stop", function(status, text) {
+    stop = ask("POST", "/api/stop", function(status, text) {
       stopping = false
       if (status !== 200) trouble = Model.failure(text) || strings.t("silent")
       look()
@@ -144,14 +156,27 @@ Panel {
     onTriggered: if (root.looking) root.looking.cancel()
   }
 
+  // Unloading a large model takes a while, but not this long.
+  Timer {
+    interval: 120000
+    running: root.stopping
+    onTriggered: root.stop.cancel()
+  }
+
+  // The next look waits for this one, so it always has to end: also when
+  // python3 can't be started, which has no exit, or when the GPU's driver hangs.
   Process {
     id: finder
+    property bool ended: false
     stdout: StdioCollector { id: found; waitForEnd: true }
-    onExited: Qt.callLater(function() {
-      if (!root.moved) return root.show(Model.readLook(found.text))
-      root.moved = false
-      root.look()
-    })
+    onExited: ended = true
+    onRunningChanged: if (!running) Qt.callLater(root.finish)
+  }
+
+  Timer {
+    interval: 5000
+    running: finder.running
+    onTriggered: finder.signal(9)
   }
 
   BarIconButton {

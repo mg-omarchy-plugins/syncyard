@@ -13,7 +13,7 @@ in a window of its own, where you pick and load models.
 
 ```sh
 omarchy plugin add https://github.com/mg-omarchy-plugins/syncyard
-omarchy plugin enable mg.syncyard --section right
+omarchy plugin enable mg.syncyard --section tray
 ~/.config/omarchy/plugins/mg.syncyard/setup install
 ```
 
