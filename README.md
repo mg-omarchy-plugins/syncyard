@@ -9,6 +9,8 @@ see which model it is, with what context, how much GPU memory is in use and for
 how long it has been running, and to unload it. **Open Syncyard** opens Syncyard
 in a window of its own, where you pick and load models.
 
+<img src="screenshot.png" alt="The window below the icon: the running model with its runtime, version, context, GPU memory and running time, and the buttons Unload and Open Syncyard" width="420">
+
 ## Install
 
 ```sh
