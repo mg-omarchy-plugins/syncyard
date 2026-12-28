@@ -127,6 +127,11 @@ Panel {
     }
   }
 
+  // 131,072 in English, 131.072 in German.
+  function grouped(value) {
+    return Number(value).toLocaleString(Qt.locale(Commons.I18n.formatLocale), "f", 0)
+  }
+
   function elapsed() {
     var time = Model.elapsed(now - view.since, view.state === "loading")
     return time.values.reduce(function(text, value) { return text.arg(Commons.I18n.formatNumber(value)) }, strings.t("elapsed." + time.key))
@@ -306,7 +311,7 @@ Panel {
           Row { label: strings.t("row.version"); value: root.view.version }
           Row {
             label: strings.t("row.context")
-            value: root.view.context > 0 ? strings.t("value.context").arg(Commons.I18n.formatNumber(root.view.context)) : ""
+            value: root.view.context > 0 ? strings.t("value.context").arg(root.grouped(root.view.context)) : ""
           }
           Row {
             label: strings.t("row.memory")

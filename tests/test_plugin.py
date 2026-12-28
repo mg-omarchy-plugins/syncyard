@@ -30,6 +30,10 @@ class Plugin(unittest.TestCase):
         for block in blocks:
             self.assertIn("textFormat: Text.PlainText", block)
 
+    def test_a_long_number_is_written_in_groups(self):  # as Syncyard's page does; Omarchy's formatNumber doesn't
+        self.assertIn('strings.t("value.context").arg(root.grouped(root.view.context))', QML)
+        self.assertRegex(QML, r"function grouped\(value\) \{\s+return Number\(value\)\.toLocaleString\(Qt\.locale\(Commons\.I18n\.formatLocale\), \"f\", 0\)")
+
     def test_the_settings_are_the_ones_it_reads(self):
         schema = {field["key"]: field["defaultValue"] for field in MANIFEST["barWidget"]["schema"]}
         self.assertEqual(dict(re.findall(r'setting\("(\w+)", "([^"]*)"\)', QML)), schema)
