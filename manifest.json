@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "mg.syncyard",
   "name": "Syncyard",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "author": "mg",
   "license": "MIT",
   "description": "The local model that is running, with Syncyard one click away",

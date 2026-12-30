@@ -1,5 +1,7 @@
 # Syncyard
 
+[![Version](https://img.shields.io/github/v/release/mg-omarchy-plugins/syncyard?label=version)](https://github.com/mg-omarchy-plugins/syncyard/releases)
+
 The local AI model that is running, in [Omarchy](https://omarchy.org)'s bar, with
 [Syncyard](https://github.com/mamounalghaslan/syncyard) one click away.
 
@@ -61,6 +63,10 @@ with a key of your own, run `omarchy-shell mg.syncyard toggle`.
 node --test tests/
 python3 -B -m unittest discover -s tests
 ```
+
+## Versions
+
+The [releases page](https://github.com/mg-omarchy-plugins/syncyard/releases) says what changed in each version. The middle number goes up for new features, the last one for fixes. `omarchy plugin update mg.syncyard` brings the newest.
 
 ## License
 
