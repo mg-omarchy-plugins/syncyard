@@ -30,10 +30,12 @@ Syncyard itself stays.
 ## Without Syncyard
 
 The icon also works alone. It then finds a model server that you started
-yourself, if its program is one of those in the settings (llama.cpp's and
-Basalt's to begin with) and it answers `/v1/models`. It shows the model, the
-program, its port and the GPU's memory. It never stops a server that Syncyard
-didn't start, with or without Syncyard.
+yourself, if its program is one of those in the settings (llama.cpp's, Basalt's,
+qwentts.cpp's and stable-diffusion.cpp's to begin with) and it answers
+`/v1/models`. whisper.cpp's and CrispEmbed's servers don't, so those are only
+seen with Syncyard. It shows the model, the program, its port and the GPU's
+memory. It never stops a server that Syncyard didn't start, with or without
+Syncyard.
 
 ## What it asks, and how often
 

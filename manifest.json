@@ -29,7 +29,7 @@
         "key": "programs",
         "type": "string",
         "label": "Model servers to look for without Syncyard",
-        "defaultValue": "llama-server, llama, basalt-inference, basalt, serve.server"
+        "defaultValue": "llama-server, llama, basalt-inference, basalt, serve.server, tts-server, sd-server"
       }
     ]
   }

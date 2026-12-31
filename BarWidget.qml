@@ -16,7 +16,7 @@ Panel {
   Commons.Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
 
   readonly property string address: Model.address(setting("address", "http://127.0.0.1:9930"))
-  readonly property string programs: String(setting("programs", "llama-server, llama, basalt-inference, basalt, serve.server"))
+  readonly property string programs: String(setting("programs", "llama-server, llama, basalt-inference, basalt, serve.server, tts-server, sd-server"))
   readonly property string folder: decodeURIComponent(String(Qt.resolvedUrl(".")).replace(/^file:\/\//, ""))
 
   property var view: Model.nothing()
